@@ -139,11 +139,11 @@ Academic presentations:
 #+LATEX_CLASS: beamer
 #+BEAMER_THEME: Madrid
 
-* Introduction
-** Slide One
+,* Introduction
+,** Slide One
    - Point one
    - Point two
-** Slide Two
+,** Slide Two
    More content
 #+end_example
 
@@ -262,16 +262,16 @@ Only that section exports.
 ** Export Settings per Heading
 
 #+begin_example
-* Document for Client
+,* Document for Client
   :PROPERTIES:
   :EXPORT_TITLE: Project Proposal
   :EXPORT_FILE_NAME: proposal.pdf
   :EXPORT_OPTIONS: toc:nil
   :END:
 
-** Background
-** Approach
-** Budget
+,** Background
+,** Approach
+,** Budget
 #+end_example
 
 Export this subtree → generates =proposal.pdf= with custom title and no table of contents.
@@ -283,13 +283,13 @@ Exclude sections:
 #+begin_example
 #+EXCLUDE_TAGS: noexport draft
 
-* Published Section
+,* Published Section
   This exports.
 
-* Draft Section                                  :draft:
+,* Draft Section                                  :draft:
   This doesn't export.
 
-* Internal Notes                                 :noexport:
+,* Internal Notes                                 :noexport:
   Neither does this.
 #+end_example
 
@@ -298,10 +298,10 @@ Perfect for maintaining internal notes alongside published content.
 ** Include/Exclude by Heading
 
 #+begin_example
-* Introduction
-* Methods
-* Results
-* COMMENT Internal Analysis
+,* Introduction
+,* Methods
+,* Results
+,* COMMENT Internal Analysis
   This won't export (COMMENT keyword)
 #+end_example
 
@@ -329,7 +329,7 @@ Remember =:exports= from Chapter 11?
 #+begin_example
 #+BEGIN_SRC python :exports both
 print("Hello!")
-#+end_src
+#+END_SRC
 #+end_example
 
 - =:exports code= - Show only code in export
@@ -365,10 +365,10 @@ Write once, export many:
 #+begin_example
 #+TITLE: My Document
 
-* Introduction
+,* Introduction
   Content here.
 
-* Details
+,* Details
   More content.
 #+end_example
 

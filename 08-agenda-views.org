@@ -318,7 +318,7 @@ Never miss a deadline again.
 Both show in agenda, but differently:
 
 #+begin_example
-* TODO Write report
+,* TODO Write report
   SCHEDULED: <2025-01-15 Wed>
   DEADLINE: <2025-01-20 Mon>
 #+end_example
@@ -342,7 +342,7 @@ Control this with:
 Org-Mode has built-in habit tracking:
 
 #+begin_example
-* TODO Exercise
+,* TODO Exercise
   SCHEDULED: <2025-01-15 Wed .+1d>
   :PROPERTIES:
   :STYLE: habit
@@ -353,7 +353,7 @@ The =.+1d= makes it repeat daily from completion date. The =STYLE: habit= proper
 
 In agenda, habits show with a consistency graph:
 
-#+begin_example
+#+begin_example -i
   personal:   Scheduled:  TODO Exercise                      :health:
               ****!****** (consistency graph)
 #+end_example

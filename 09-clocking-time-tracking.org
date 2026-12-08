@@ -19,7 +19,7 @@ Position cursor on a heading and:
 Org adds a CLOCK entry:
 
 #+begin_example
-* TODO Write documentation
+,* TODO Write documentation
   :LOGBOOK:
   CLOCK: [2025-01-15 Wed 09:15]--[2025-01-15 Wed 11:30] =>  2:15
   :END:
@@ -141,7 +141,7 @@ Update any table with =C-c C-c=. Your time logs become invoices, reports, analyt
 Remember effort estimates from Chapter 6?
 
 #+begin_example
-* TODO Implement feature
+,* TODO Implement feature
   :PROPERTIES:
   :EFFORT: 4:00
   :END:
@@ -235,7 +235,7 @@ Constant, gentle reminder of what you're supposed to be doing.
 By default, clock entries go in =:LOGBOOK:= drawer:
 
 #+begin_example
-* TODO Task
+,* TODO Task
   :LOGBOOK:
   CLOCK: [2025-01-15 Wed 09:00]--[2025-01-15 Wed 10:30] =>  1:30
   CLOCK: [2025-01-14 Tue 14:00]--[2025-01-14 Tue 15:00] =>  1:00
@@ -320,7 +320,7 @@ Mark task DONE or CANCELLED → automatic clock out.
 Warn when exceeding time budgets:
 
 #+begin_example
-* TODO Project work
+,* TODO Project work
   :PROPERTIES:
   :EFFORT: 8:00
   :END:
@@ -387,18 +387,18 @@ Import into spreadsheets, billing systems, whatever you need.
 Professional time tracking setup:
 
 #+begin_example
-* Client: ACME Corp
+,* Client: ACME Corp
   :PROPERTIES:
   :CLIENT: ACME Corp
   :RATE: 150
   :END:
 
-** TODO Feature implementation
+,** TODO Feature implementation
    :LOGBOOK:
    CLOCK: [2025-01-15 Wed 09:00]--[2025-01-15 Wed 13:00] =>  4:00
    :END:
 
-** TODO Bug fixes
+,** TODO Bug fixes
    :LOGBOOK:
    CLOCK: [2025-01-15 Wed 14:00]--[2025-01-15 Wed 16:30] =>  2:30
    :END:

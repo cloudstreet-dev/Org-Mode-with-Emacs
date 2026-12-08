@@ -12,10 +12,10 @@ You've organized your tasks. Now let's make them searchable, filterable, and que
 Tags attach labels to headings:
 
 #+begin_example
-* TODO Fix authentication bug                    :urgent:bug:security:
-* Meeting notes from client call                 :meeting:client:acme:
-* Ideas for next sprint                          :planning:ideas:
-* DONE Implement user dashboard                  :feature:frontend:done:
+,* TODO Fix authentication bug                    :urgent:bug:security:
+,* Meeting notes from client call                 :meeting:client:acme:
+,* Ideas for next sprint                          :planning:ideas:
+,* DONE Implement user dashboard                  :feature:frontend:done:
 #+end_example
 
 Tags appear at the end of the heading line, wrapped in colons. One tag looks like =:tag:=, multiple tags like =:tag1:tag2:tag3:=.
@@ -37,9 +37,9 @@ Tags are case-sensitive. =:Work:= and =:work:= are different. Choose a conventio
 By default, tags inherit. A child heading has all its parent's tags:
 
 #+begin_example
-* Project Alpha                                  :work:client_a:
-** TODO Design phase                             :design:
-** TODO Development phase                        :development:
+,* Project Alpha                                  :work:client_a:
+,** TODO Design phase                             :design:
+,** TODO Development phase                        :development:
 #+end_example
 
 "Design phase" effectively has tags =:work:client_a:design:=. "Development phase" has =:work:client_a:development:=. You don't repeat common tags—inheritance handles it.
@@ -139,7 +139,7 @@ Your entire Org system becomes searchable by arbitrary tag combinations.
 Tags are simple labels. Properties are key-value pairs for structured data:
 
 #+begin_example
-* TODO Implement new feature
+,* TODO Implement new feature
   :PROPERTIES:
   :EFFORT: 4:00
   :CLIENT: ACME Corp
@@ -175,14 +175,14 @@ Others are custom metadata you define.
 Like tags, properties can inherit:
 
 #+begin_example
-* Project: Website Redesign
+,* Project: Website Redesign
   :PROPERTIES:
   :CLIENT: ACME Corp
   :PROJECT_CODE: WEB-2025-01
   :END:
 
-** TODO Design mockups
-** TODO Implement frontend
+,** TODO Design mockups
+,** TODO Implement frontend
 #+end_example
 
 If =CLIENT= is set to inherit, all subtasks automatically have =CLIENT: ACME Corp=.
@@ -324,7 +324,7 @@ This is query language built into plain text.
 Tags for broad categories, properties for specific metadata:
 
 #+begin_example
-* TODO Implement payment processing              :feature:backend:urgent:
+,* TODO Implement payment processing              :feature:backend:urgent:
   SCHEDULED: <2025-01-20 Mon>
   :PROPERTIES:
   :CLIENT: FinTech Startup
@@ -368,8 +368,8 @@ Tag tasks by where they can be done. Filter your task list by current context.
 #+PROPERTY: CLIENT ACME Corp
 #+PROPERTY: PROJECT_CODE ALPHA-2025
 
-* Tasks
-** TODO Design
+,* Tasks
+,** TODO Design
    :PROPERTIES:
    :PHASE: Planning
    :END:
@@ -391,23 +391,23 @@ Tag tasks by required energy. When you're tired, filter for low-energy tasks.
 ** Work Breakdown Structure
 
 #+begin_example
-* Project: Website Redesign
+,* Project: Website Redesign
   :PROPERTIES:
   :PROJECT_ID: WEB-2025-01
   :BUDGET: 50000
   :END:
 
-** Phase 1: Discovery                            :phase:discovery:
+,** Phase 1: Discovery                            :phase:discovery:
    :PROPERTIES:
    :BUDGET_ALLOCATED: 5000
    :END:
 
-** Phase 2: Design                               :phase:design:
+,** Phase 2: Design                               :phase:design:
    :PROPERTIES:
    :BUDGET_ALLOCATED: 15000
    :END:
 
-** Phase 3: Development                          :phase:development:
+,** Phase 3: Development                          :phase:development:
    :PROPERTIES:
    :BUDGET_ALLOCATED: 25000
    :END:

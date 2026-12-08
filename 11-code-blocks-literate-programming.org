@@ -17,7 +17,7 @@ We've seen this syntax:
 #+BEGIN_SRC python
 def hello():
     print("Hello from Org-Mode!")
-#+end_src
+#+END_SRC
 #+end_example
 
 But here's the magic. Put cursor in the block and press =C-c C-c=:
@@ -96,7 +96,7 @@ Control execution with header arguments:
 print("Line 1")
 print("Line 2")
 print("Line 3")
-#+end_src
+#+END_SRC
 #+end_example
 
 Execute with =C-c C-c=:
@@ -142,24 +142,24 @@ Without sessions, each block runs in isolation:
 #+begin_example
 #+BEGIN_SRC python
 x = 42
-#+end_src
-#+end_example
+#+END_SRC
 
 #+BEGIN_SRC python
 print(x)  # Error: x not defined
 #+END_SRC
+#+end_example
 
 With sessions, state persists:
 
 #+begin_example
 #+BEGIN_SRC python :session
 x = 42
-#+end_src
-#+end_example
+#+END_SRC
 
 #+BEGIN_SRC python :session
 print(x)  # Works! Outputs: 42
 #+END_SRC
+#+end_example
 
 Same Python interpreter, same namespace. Variables, functions, imports—all persist.
 
@@ -168,12 +168,12 @@ Multiple named sessions:
 #+begin_example
 #+BEGIN_SRC python :session project-a
 x = 1
-#+end_src
-#+end_example
+#+END_SRC
 
 #+BEGIN_SRC python :session project-b
 x = 2
 #+END_SRC
+#+end_example
 
 Separate environments, same document.
 
@@ -184,11 +184,11 @@ Separate environments, same document.
 #+begin_example
 #+BEGIN_SRC python :var name="Alice" age=30
 print(f"{name} is {age} years old")
-#+end_src
-#+end_example
+#+END_SRC
 
 #+RESULTS:
 : Alice is 30 years old
+#+end_example
 
 ** Variables from Tables
 
@@ -203,14 +203,14 @@ print(f"{name} is {age} years old")
 import pandas as pd
 df = pd.DataFrame(data[1:], columns=data[0])
 print(df.sum(numeric_only=True))
-#+end_src
-#+end_example
+#+END_SRC
 
 #+RESULTS:
 : Q1    30
 : Q2    40
 : Q3    42
 : Q4    46
+#+end_example
 
 Table becomes 2D list. Process with any language.
 
@@ -220,8 +220,7 @@ Table becomes 2D list. Process with any language.
 #+NAME: generate-data
 #+BEGIN_SRC python
 return [1, 2, 3, 4, 5]
-#+end_src
-#+end_example
+#+END_SRC
 
 #+BEGIN_SRC python :var numbers=generate-data
 print(sum(numbers))
@@ -229,6 +228,7 @@ print(sum(numbers))
 
 #+RESULTS:
 : 15
+#+end_example
 
 Chain blocks together. One block's output feeds another's input.
 
@@ -244,8 +244,7 @@ return [
     ['Bob', 35, 'Seattle'],
     ['Carol', 42, 'Vancouver']
 ]
-#+end_src
-#+end_example
+#+END_SRC
 
 #+RESULTS:
 | Name  | Age | City      |
@@ -253,6 +252,7 @@ return [
 | Alice |  28 | Portland  |
 | Bob   |  35 | Seattle   |
 | Carol |  42 | Vancouver |
+#+end_example
 
 Generate org tables from code. Add formulas. Instant data reports.
 
@@ -272,11 +272,11 @@ plt.plot(x, y)
 plt.title('Sine Wave')
 plt.savefig('sine.png')
 return 'sine.png'
-#+end_src
-#+end_example
+#+END_SRC
 
 #+RESULTS:
 [[file:sine.png]]
+#+end_example
 
 The plot appears in your document. Update code, re-execute, plot updates.
 
@@ -285,7 +285,7 @@ With R:
 #+begin_example
 #+BEGIN_SRC R :results graphics file :file plot.png
 plot(cars)
-#+end_src
+#+END_SRC
 #+end_example
 
 With gnuplot, ditaa, graphviz—dozens of options.
@@ -295,7 +295,7 @@ With gnuplot, ditaa, graphviz—dozens of options.
 Donald Knuth's original idea: write programs as explanations, with code woven throughout.
 
 #+begin_example
-* Calculate Fibonacci Numbers
+,* Calculate Fibonacci Numbers
 
 The Fibonacci sequence starts with 0 and 1. Each subsequent number is the
 sum of the previous two.
@@ -309,8 +309,7 @@ def fib_recursive(n):
     if n <= 1:
         return n
     return fib_recursive(n-1) + fib_recursive(n-2)
-#+end_src
-#+end_example
+#+END_SRC
 
 This is elegant but slow due to repeated calculations. Let's test it:
 
@@ -352,6 +351,7 @@ print(f"Recursive: {result1} in {time1:.4f}s")
 print(f"Iterative: {result2} in {time2:.6f}s")
 print(f"Speedup: {time1/time2:.0f}x")
 #+END_SRC
+#+end_example
 
 Code, explanation, tests, benchmarks—all in one document. Export to PDF for sharing, execute for verification.
 
@@ -372,7 +372,7 @@ def fibonacci(n):
 
 if __name__ == "__main__":
     print([fibonacci(i) for i in range(10)])
-#+end_src
+#+END_SRC
 #+end_example
 
 Run =M-x org-babel-tangle= or =C-c C-v t=. Org extracts code to =fib.py=.
@@ -383,8 +383,7 @@ Multiple blocks can contribute to one file:
 #+BEGIN_SRC python :tangle program.py
 import sys
 
-#+end_src
-#+end_example
+#+END_SRC
 
 #+BEGIN_SRC python :tangle program.py
 def main():
@@ -396,6 +395,7 @@ def main():
 if __name__ == "__main__":
     main()
 #+END_SRC
+#+end_example
 
 Tangle creates =program.py= with all blocks combined in order.
 
@@ -408,8 +408,7 @@ Reference other blocks by name:
 #+BEGIN_SRC python :tangle no
 import sys
 import os
-#+end_src
-#+end_example
+#+END_SRC
 
 #+NAME: functions
 #+BEGIN_SRC python :tangle no
@@ -428,6 +427,7 @@ def main():
 if __name__ == "__main__":
     main()
 #+END_SRC
+#+end_example
 
 =<<blockname>>= inserts that block's content. Compose programs from pieces.
 
@@ -450,8 +450,7 @@ Query databases directly:
 #+begin_example
 #+BEGIN_SRC sqlite :db mydatabase.db
 SELECT name, age FROM users WHERE age > 25;
-#+end_src
-#+end_example
+#+END_SRC
 
 #+RESULTS:
 | name  | age |
@@ -459,6 +458,7 @@ SELECT name, age FROM users WHERE age > 25;
 | Alice |  28 |
 | Bob   |  35 |
 | Carol |  42 |
+#+end_example
 
 Results as org tables. Add formulas, analyze data.
 
@@ -467,7 +467,7 @@ With PostgreSQL:
 #+begin_example
 #+BEGIN_SRC sql :engine postgresql :database mydb :user myuser
 SELECT * FROM orders WHERE status = 'pending';
-#+end_src
+#+END_SRC
 #+end_example
 
 Your documentation queries production databases. Be careful, but powerful.
@@ -477,8 +477,7 @@ Your documentation queries production databases. Be careful, but powerful.
 #+begin_example
 #+BEGIN_SRC shell
 ls -la ~/org | head -10
-#+end_src
-#+end_example
+#+END_SRC
 
 #+RESULTS:
 : total 128
@@ -486,6 +485,7 @@ ls -la ~/org | head -10
 : drwxr-xr-x+  87 user  staff  2784 Jan 15 09:15 ..
 : -rw-r--r--    1 user  staff  2048 Jan 14 15:20 inbox.org
 : ...
+#+end_example
 
 Document system administration with executable examples.
 
@@ -495,14 +495,14 @@ Document system administration with executable examples.
 #+begin_example
 #+BEGIN_SRC shell :dir ~/projects/myapp
 ls
-#+end_src
+#+END_SRC
 #+end_example
 
 *:file* - Output file:
 #+begin_example
 #+BEGIN_SRC dot :file diagram.png
 digraph { A -> B; B -> C; }
-#+end_src
+#+END_SRC
 #+end_example
 
 *:cache* - Cache results:
@@ -512,7 +512,7 @@ digraph { A -> B; B -> C; }
 import time
 time.sleep(5)
 return "Done"
-#+end_src
+#+END_SRC
 #+end_example
 
 Re-run only if code changes.
@@ -521,7 +521,7 @@ Re-run only if code changes.
 #+begin_example
 #+BEGIN_SRC shell :cmdline -n 5
 head
-#+end_src
+#+END_SRC
 #+end_example
 
 *:stdin* - Provide input:
@@ -529,7 +529,7 @@ head
 #+BEGIN_SRC python :stdin example-data
 import sys
 print(sys.stdin.read().upper())
-#+end_src
+#+END_SRC
 #+end_example
 
 * Document-Wide Defaults
@@ -545,15 +545,15 @@ All blocks in file use these settings unless overridden.
 Per-subtree:
 
 #+begin_example
-* Python Examples
+,* Python Examples
   :PROPERTIES:
   :header-args:python: :session py :results output
   :END:
 
-** Example 1
+,** Example 1
 #+BEGIN_SRC python
 print("Uses :session py :results output")
-#+end_src
+#+END_SRC
 #+end_example
 
 * Reproducible Research

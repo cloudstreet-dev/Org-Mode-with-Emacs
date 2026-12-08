@@ -82,7 +82,7 @@ Encrypt sensitive headings:
 Tag heading with =:crypt:=:
 
 #+begin_example
-* Passwords                                      :crypt:
+,* Passwords                                      :crypt:
   MyBank: password123
   Email: supersecret456
 #+end_example
@@ -90,7 +90,7 @@ Tag heading with =:crypt:=:
 Save file → heading encrypts automatically:
 
 #+begin_example
-* Passwords                                      :crypt:
+,* Passwords                                      :crypt:
 -----BEGIN PGP MESSAGE-----
 [encrypted content]
 -----END PGP MESSAGE-----
@@ -153,7 +153,7 @@ Execute code on remote machines:
 #+begin_example
 #+BEGIN_SRC shell :dir /ssh:user@remote:/path/to/dir
 ls -la
-#+end_src
+#+END_SRC
 #+end_example
 
 Tramp integration. Document remote operations.
@@ -165,8 +165,7 @@ Chain multiple languages:
 #+begin_example
 #+BEGIN_SRC shell :results output
 curl -s https://api.example.com/data.json
-#+end_src
-#+end_example
+#+END_SRC
 
 #+BEGIN_SRC python :var data=previous-block
 import json
@@ -177,22 +176,22 @@ return [[item['name'], item['value']] for item in parsed['items']]
 #+BEGIN_SRC R :var dataset=previous-block
 plot(dataset)
 #+END_SRC
+#+end_example
 
 Fetch with shell → Parse with Python → Visualize with R. All in one document.
 
 ** Unit Tests in Documentation
 
 #+begin_example
-* Function: calculate_tax
+,* Function: calculate_tax
 
 #+NAME: tax-function
 #+BEGIN_SRC python
 def calculate_tax(income, rate=0.2):
     return income * rate
-#+end_src
-#+end_example
+#+END_SRC
 
-* Tests
+,* Tests
 
 #+BEGIN_SRC python :var func=tax-function
 assert calculate_tax(100, 0.2) == 20
@@ -200,6 +199,7 @@ assert calculate_tax(0) == 0
 assert calculate_tax(50) == 10
 print("All tests passed!")
 #+END_SRC
+#+end_example
 
 Tests live with documentation. Update function → re-run tests.
 
@@ -243,19 +243,19 @@ Reading email, press capture key → creates TODO with link back to email. Never
 Track multiple habits with different intervals:
 
 #+begin_example
-* TODO Exercise                                  :health:
+,* TODO Exercise                                  :health:
   SCHEDULED: <2025-01-15 Wed .+1d>
   :PROPERTIES:
   :STYLE: habit
   :END:
 
-* TODO Weekly Review                             :gtd:
+,* TODO Weekly Review                             :gtd:
   SCHEDULED: <2025-01-15 Wed ++1w>
   :PROPERTIES:
   :STYLE: habit
   :END:
 
-* TODO Meditation                                :wellness:
+,* TODO Meditation                                :wellness:
   SCHEDULED: <2025-01-15 Wed .+1d>
   :PROPERTIES:
   :STYLE: habit
@@ -393,12 +393,12 @@ Complex task dependencies:
 Define:
 
 #+begin_example
-* TODO Task A
+,* TODO Task A
   :PROPERTIES:
   :TRIGGER: Task B TODO
   :END:
 
-* NEXT Task B
+,* NEXT Task B
   :PROPERTIES:
   :BLOCKER: Task A
   :END:
@@ -425,10 +425,10 @@ Each top-level heading becomes a slide. Navigate with arrow keys. Simple present
 Flashcards in org:
 
 #+begin_example
-* Question                                       :drill:
+,* Question                                       :drill:
   What is the capital of France?
 
-** Answer
+,** Answer
    Paris
 #+end_example
 
@@ -462,10 +462,10 @@ With =org-ref=:
 Cite papers:
 
 #+begin_example
-* Introduction
+,* Introduction
   Recent studies show cite:knuth1984literate that literate programming...
 
-* Bibliography
+,* Bibliography
   bibliography:~/papers/references.bib
 #+end_example
 

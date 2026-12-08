@@ -66,28 +66,28 @@ Let's create your first =.org= file. In Emacs:
 Congratulations! You're now in Org-Mode. Let's type something:
 
 #+begin_example
-* Welcome to Org-Mode
+,* Welcome to Org-Mode
 
 This is a top-level heading. The asterisk at the start makes it special.
 
-** This is a subheading
+,** This is a subheading
 
 You can nest headings as deep as you need. Each additional asterisk creates
 a deeper level.
 
-*** Getting deeper
-**** Even deeper
-***** We must go deeper
-****** Is this deep enough?
+,*** Getting deeper
+,**** Even deeper
+,***** We must go deeper
+,****** Is this deep enough?
 
 Probably. Let's come back up.
 
-** Regular text
+,** Regular text
 
 Everything that's not a heading is just regular text. You can write paragraphs,
 thoughts, notes—whatever you need.
 
-* Another top-level heading
+,* Another top-level heading
 
 Org files are organized as an outline. This structure is the foundation of
 everything else.
@@ -172,13 +172,13 @@ Don't panic if elisp is unfamiliar. You're not expected to become an Emacs Lisp 
 An Org file is fundamentally an outline with superpowers:
 
 #+begin_example
-* Level 1
-** Level 2
-*** Level 3
-**** Level 4
+,* Level 1
+,** Level 2
+,*** Level 3
+,**** Level 4
 
 Back to level 1
-** Another Level 2
+,** Another Level 2
 #+end_example
 
 That's it. That's the core structure. Everything else in Org-Mode—todos, timestamps, tags, properties, tables, code blocks—gets added to this outline foundation.

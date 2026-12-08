@@ -12,9 +12,9 @@ Here's where Org-Mode transforms from "nice note-taking tool" to "life managemen
 Add =TODO= before any heading text:
 
 #+begin_example
-* TODO Write chapter on TODO items
-* TODO Buy groceries
-* TODO Achieve inbox zero (optimistic)
+,* TODO Write chapter on TODO items
+,* TODO Buy groceries
+,* TODO Achieve inbox zero (optimistic)
 #+end_example
 
 That's it. The heading is now a task.
@@ -44,11 +44,11 @@ Binary TODO/DONE is limiting. Real workflows have intermediate states. Configure
 The =|= separates "not done" from "done" states. Now your workflow becomes:
 
 #+begin_example
-* TODO Write draft
-* IN-PROGRESS Review code
-* WAITING Approval from client
-* DONE Deploy to production
-* CANCELLED Deprecated feature
+,* TODO Write draft
+,* IN-PROGRESS Review code
+,* WAITING Approval from client
+,* DONE Deploy to production
+,* CANCELLED Deprecated feature
 #+end_example
 
 =C-c C-t= cycles through all states. The letter in parentheses (like =(t)=) is a quick-access key: =C-c C-t t= jumps directly to TODO.
@@ -93,7 +93,7 @@ Now your tasks are color-coded. At a glance, see what's urgent, in progress, or 
 Remember checkboxes from Chapter 3?
 
 #+begin_example
-* TODO Plan birthday party
+,* TODO Plan birthday party
   - [ ] Book venue
   - [ ] Send invitations
   - [ ] Order cake
@@ -117,10 +117,10 @@ Checkboxes are lightweight. TODO items are full-featured. Choose appropriately.
 Not all TODOs are equal. Add priorities:
 
 #+begin_example
-* TODO [#A] Critical bug in production
-* TODO [#B] Update documentation
-* TODO [#C] Refactor old code
-* TODO Regular task (no priority)
+,* TODO [#A] Critical bug in production
+,* TODO [#B] Update documentation
+,* TODO [#C] Refactor old code
+,* TODO Regular task (no priority)
 #+end_example
 
 Set priority with =C-c ,= (Control-c comma):
@@ -142,7 +142,7 @@ Want to know when something changed state? Add this to your config:
 Now when you mark something DONE:
 
 #+begin_example
-* DONE Write documentation
+,* DONE Write documentation
   CLOSED: [2025-01-15 Wed 14:32]
 #+end_example
 
@@ -155,7 +155,7 @@ For more detail:
 You'll get:
 
 #+begin_example
-* DONE Fix authentication bug
+,* DONE Fix authentication bug
   CLOSED: [2025-01-15 Wed 14:32]
   - Note taken on [2025-01-15 Wed 14:32] \\
     Fixed by updating token validation logic
@@ -183,7 +183,7 @@ Per-keyword logging:
 Now your tasks track their entire lifecycle:
 
 #+begin_example
-* DONE Implement feature
+,* DONE Implement feature
   CLOSED: [2025-01-15 Wed 16:45]
   :LOGBOOK:
   - State "DONE"       from "IN-PROGRESS" [2025-01-15 Wed 16:45]
@@ -199,10 +199,10 @@ This is project management gold.
 Tasks need timeframes:
 
 #+begin_example
-* TODO Submit quarterly report
+,* TODO Submit quarterly report
   DEADLINE: <2025-01-31 Wed>
 
-* TODO Weekly team meeting
+,* TODO Weekly team meeting
   SCHEDULED: <2025-01-16 Thu 10:00>
 #+end_example
 
@@ -215,7 +215,7 @@ Add deadlines with =C-c C-d=, schedules with =C-c C-s=. Both pop up a calendar i
 ** The Difference Matters
 
 #+begin_example
-* TODO Prepare presentation
+,* TODO Prepare presentation
   SCHEDULED: <2025-01-10 Wed>
   DEADLINE: <2025-01-15 Mon>
 #+end_example
@@ -229,13 +229,13 @@ In your agenda, this appears on the 10th (to remind you to start) and gets incre
 Some tasks recur:
 
 #+begin_example
-* TODO Weekly review
+,* TODO Weekly review
   SCHEDULED: <2025-01-15 Wed +1w>
 
-* TODO Pay rent
+,* TODO Pay rent
   DEADLINE: <2025-01-01 Mon +1m>
 
-* TODO Water plants
+,* TODO Water plants
   SCHEDULED: <2025-01-15 Wed .+3d>
 #+end_example
 
@@ -251,7 +251,7 @@ Mark a repeating task DONE, and Org automatically creates the next instance. You
 How long will a task take?
 
 #+begin_example
-* TODO Write documentation
+,* TODO Write documentation
   :PROPERTIES:
   :EFFORT: 2:30
   :END:
@@ -275,12 +275,12 @@ Why track effort? Because agenda views can show your task load, help plan your d
 Some tasks can't start until others finish. The built-in approach uses the =:ORDERED:= property on a parent heading:
 
 #+begin_example
-* TODO Project
+,* TODO Project
   :PROPERTIES:
   :ORDERED: t
   :END:
-** TODO Write code
-** TODO Write tests
+,** TODO Write code
+,** TODO Write tests
 #+end_example
 
 Enable blocking:
@@ -304,12 +304,12 @@ Project management in plain text.
 Tasks can contain subtasks:
 
 #+begin_example
-* TODO Launch product [0/3]
-** TODO Design phase [0/2]
-*** TODO Create mockups
-*** TODO User testing
-** TODO Development phase
-** TODO Marketing phase
+,* TODO Launch product [0/3]
+,** TODO Design phase [0/2]
+,*** TODO Create mockups
+,*** TODO User testing
+,** TODO Development phase
+,** TODO Marketing phase
 #+end_example
 
 The =[0/3]= shows completion statistics (auto-calculated from child TODOs).
@@ -325,12 +325,12 @@ Without this, statistics include all descendants (TODOs at any depth).
 Mark subtasks done, and the parent updates automatically:
 
 #+begin_example
-* TODO Launch product [1/3]
-** DONE Design phase [2/2]
-*** DONE Create mockups
-*** DONE User testing
-** TODO Development phase
-** TODO Marketing phase
+,* TODO Launch product [1/3]
+,** DONE Design phase [2/2]
+,*** DONE Create mockups
+,*** DONE User testing
+,** TODO Development phase
+,** TODO Marketing phase
 #+end_example
 
 Visual progress tracking without manual updates.
@@ -340,14 +340,14 @@ Visual progress tracking without manual updates.
 Massive tasks paralyze. Break them down:
 
 #+begin_example
-* TODO Write book
-** TODO Outline chapters
-** TODO Write chapter 1
-** TODO Write chapter 2
-** TODO Write chapter 3
+,* TODO Write book
+,** TODO Outline chapters
+,** TODO Write chapter 1
+,** TODO Write chapter 2
+,** TODO Write chapter 3
 ...
-** TODO Edit complete manuscript
-** TODO Find publisher
+,** TODO Edit complete manuscript
+,** TODO Find publisher
 #+end_example
 
 Each subtask is manageable. The parent shows overall progress. Suddenly the impossible becomes achievable.
@@ -378,15 +378,15 @@ Refiling keeps your system organized without manual cut-paste operations.
 Properties can inherit from parent headings:
 
 #+begin_example
-* Project: New Website
+,* Project: New Website
   :PROPERTIES:
   :CATEGORY: website
   :CLIENT: ACME Corp
   :END:
 
-** TODO Design homepage
-** TODO Implement backend
-** TODO Deploy
+,** TODO Design homepage
+,** TODO Implement backend
+,** TODO Deploy
 #+end_example
 
 All subtasks inherit =CATEGORY= and =CLIENT= properties (if inheritance is enabled for those properties). Configure which properties inherit:
@@ -402,7 +402,7 @@ Define once, use everywhere.
 Finished tasks clutter your files. Archive them:
 
 #+begin_example
-* DONE Old project
+,* DONE Old project
 #+end_example
 
 Press =C-c C-x C-a= to archive. The task moves to an archive file (default: =filename_archive.org=), leaving your main file clean.
@@ -418,7 +418,7 @@ The =%s= expands to the source filename. Your archive maintains context.
 For one-off archive locations:
 
 #+begin_example
-* DONE Special project
+,* DONE Special project
   :PROPERTIES:
   :ARCHIVE: archive.org::* Special Projects
   :END:

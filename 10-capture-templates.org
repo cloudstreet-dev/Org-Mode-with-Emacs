@@ -101,7 +101,7 @@ Press =C-c c t=, type your task, press =C-c C-c=. Boom. Captured.
 
 Creates:
 #+begin_example
-* TODO Fix the bug I just noticed
+,* TODO Fix the bug I just noticed
   [2025-01-15 Wed 14:23]
   [[file:code.py::42][code.py:42]]
 #+end_example
@@ -116,10 +116,10 @@ Creates:
 Prompts for title and attendees, files by date:
 
 #+begin_example
-* 2025
-** 2025-01 January
-*** 2025-01-15 Wednesday
-**** Client kickoff meeting
+,* 2025
+,** 2025-01 January
+,*** 2025-01-15 Wednesday
+,**** Client kickoff meeting
      [2025-01-15 Wed 14:23]
      Attendees: Alice, Bob, Carol
 
@@ -241,7 +241,7 @@ item (file+headline "~/org/shopping.org" "Groceries")
 
 Creates a list item:
 #+begin_example
-* Groceries
+,* Groceries
   - Milk
   - Eggs
   - [Your new item]
@@ -266,7 +266,7 @@ table-line (file+headline "~/org/habits.org" "Exercise Log")
 Adds row to table:
 
 #+begin_example
-* Exercise Log
+,* Exercise Log
   | Date              | Exercise | Duration |
   |-------------------+----------+----------|
   | [2025-01-15 Wed]  | Running  | 30 min   |
