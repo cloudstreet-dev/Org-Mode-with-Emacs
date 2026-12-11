@@ -86,11 +86,11 @@ Other location specifiers:
 ** Linking to Headings in the Current File
 
 #+begin_example
-* Project Ideas
-** TODO Implement feature X
+,* Project Ideas
+,** TODO Implement feature X
    See the [[*Research Notes][research section]] for background.
 
-* Research Notes
+,* Research Notes
   Background information here...
 #+end_example
 
@@ -101,14 +101,14 @@ The =*= prefix links to a heading by name in the current file. Click it, jump in
 For stable links that survive heading renames:
 
 #+begin_example
-* Important Section
+,* Important Section
   :PROPERTIES:
   :CUSTOM_ID: important-section
   :END:
 
   Critical information here.
 
-* Other Section
+,* Other Section
   For details, see [[#important-section][the important section]].
 #+end_example
 
@@ -119,7 +119,7 @@ Rename "Important Section" to anything—the link still works because it targets
 For serious knowledge management, use IDs:
 
 #+begin_example
-* Meeting Notes
+,* Meeting Notes
   :PROPERTIES:
   :ID: 8A7F6B2C-3D4E-5F6A-9B8C-1D2E3F4A5B6C
   :END:
@@ -294,7 +294,7 @@ Remember footnotes from Chapter 3? They're really just links:
 #+begin_example
 The Org manual[fn:1] contains everything, though it's dense[fn::inline footnote here].
 
-* Footnotes
+,* Footnotes
 [fn:1] Available at https://orgmode.org/manual/
 #+end_example
 
@@ -345,16 +345,16 @@ With file links, custom IDs, and inline images, you can build a personal wiki:
 
 In =index.org=:
 #+begin_example
-* My Wiki
+,* My Wiki
 
 Welcome to my personal knowledge base.
 
-** Quick Links
+,** Quick Links
 - [[file:projects.org][Projects]]
 - [[file:notes.org][Notes]]
 - [[file:people.org][People]]
 
-** Recent Additions
+,** Recent Additions
 - [[file:projects.org::*Project Alpha][Project Alpha launched]]
 - [[file:notes.org::#idea-123][New product idea]]
 #+end_example
@@ -375,12 +375,12 @@ If you're building a serious knowledge base, explore these packages. They superc
 ** Project Documentation
 
 #+begin_example
-* Project: New Website
+,* Project: New Website
   :PROPERTIES:
   :ID: project-website-2025
   :END:
 
-** Links
+,** Links
 - [[file:~/code/website/README.md][Codebase README]]
 - [[https://github.com/myorg/website][GitHub Repository]]
 - [[file:designs/mockup.png][Design Mockup]]
@@ -390,18 +390,18 @@ If you're building a serious knowledge base, explore these packages. They superc
 ** Research Notes
 
 #+begin_example
-* Paper: "Effective Note-Taking"
+,* Paper: "Effective Note-Taking"
   :PROPERTIES:
   :ID: paper-effective-notes
   :CUSTOM_ID: paper-notes
   :END:
 
-** Summary
+,** Summary
 [[https://example.com/paper.pdf][Full PDF]]
 
 Key findings discussed in [[#my-analysis][my analysis]].
 
-** My Analysis
+,** My Analysis
    :PROPERTIES:
    :CUSTOM_ID: my-analysis
    :END:
@@ -412,7 +412,7 @@ The authors claim...
 ** Tutorial/Documentation
 
 #+begin_example
-* Setup Instructions
+,* Setup Instructions
 
 1. Download the [[file:installer.dmg][installer]]
 2. Follow the [[file:setup-guide.org::*Installation][installation guide]]

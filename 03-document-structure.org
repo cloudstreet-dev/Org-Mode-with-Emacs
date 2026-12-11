@@ -12,9 +12,9 @@ You've mastered the basics: headings, folding, moving things around. Now let's e
 We've established that asterisks create headings:
 
 #+begin_example
-* One asterisk = Level 1
-** Two asterisks = Level 2
-*** Three asterisks = Level 3
+,* One asterisk = Level 1
+,** Two asterisks = Level 2
+,*** Three asterisks = Level 3
 #+end_example
 
 But headings in Org-Mode are more than visual organization—they're structural containers with their own properties, metadata, and behaviors.
@@ -24,7 +24,7 @@ But headings in Org-Mode are more than visual organization—they're structural 
 A complete heading can include several components:
 
 #+begin_example
-* TODO Write documentation :work:urgent:
+,* TODO Write documentation :work:urgent:
   SCHEDULED: <2025-01-15 Wed>
   :PROPERTIES:
   :EFFORT: 2:00
@@ -65,7 +65,7 @@ When Org-Mode displays these, they render beautifully, but open the file in any 
 Need to write an actual asterisk without creating a heading? Precede it with a comma or use a zero-width space:
 
 #+begin_example
-,* This is not a heading
+,,* This is not a heading
 #+end_example
 
 * Lists: Bullets, Numbers, and Checkboxes
@@ -75,7 +75,7 @@ Org-Mode has sophisticated list support. Simple to start, powerful when you need
 ** Unordered Lists
 
 #+begin_example
-* Shopping List
+,* Shopping List
   - Milk
   - Eggs
     - Free range if possible
@@ -90,7 +90,7 @@ Start a line with =-=, =+=, or =*= (if not at the start of the line) to create a
 ** Ordered Lists
 
 #+begin_example
-* Recipe Steps
+,* Recipe Steps
   1. Preheat oven to 350°F
   2. Mix dry ingredients
      1. Flour
@@ -105,7 +105,7 @@ Org-Mode automatically renumbers lists when you add or remove items. Move an ite
 ** Description Lists
 
 #+begin_example
-* Git Commands
+,* Git Commands
   - git add :: Stage changes for commit
   - git commit :: Save staged changes to history
   - git push :: Send commits to remote repository
@@ -119,7 +119,7 @@ The =::= separator creates description lists—perfect for glossaries, definitio
 Here's where lists get seriously useful:
 
 #+begin_example
-* Project Tasks
+,* Project Tasks
   - [ ] Design mockups
   - [ ] Get client approval
   - [X] Set up development environment
@@ -136,7 +136,7 @@ Here's where lists get seriously useful:
 The magic: parent items show completion statistics:
 
 #+begin_example
-* Project Tasks [1/5]
+,* Project Tasks [1/5]
   - [ ] Task 1
   - [X] Task 2
   - [ ] Task 3
@@ -147,7 +147,7 @@ The magic: parent items show completion statistics:
 Or as a percentage:
 
 #+begin_example
-* Project Tasks [20%]
+,* Project Tasks [20%]
 #+end_example
 
 Add =[/]= or =[%]= after the heading text, and Org-Mode calculates it automatically when you toggle child checkboxes. This is phenomenal for tracking progress in nested task lists.
@@ -183,7 +183,7 @@ Narrowing is underrated. Working on one section of a large document? Narrow to i
 Drawers are collapsible sections for metadata that you don't need to see all the time:
 
 #+begin_example
-* Project Meeting Notes
+,* Project Meeting Notes
   :PROPERTIES:
   :MEETING_DATE: 2025-01-15
   :ATTENDEES: Alice, Bob, Carol
@@ -202,7 +202,7 @@ The =:PROPERTIES:= drawer stores key-value pairs. The =:LOGBOOK:= drawer (auto-c
 You can create custom drawers too:
 
 #+begin_example
-* Project
+,* Project
   :RESOURCES:
   - https://docs.example.com
   - https://github.com/example/repo
@@ -228,7 +228,7 @@ The best way to predict the future is to invent it.
 #+BEGIN_EXAMPLE
 This text is displayed in monospace
 and preserves    spacing     exactly.
-#+END_EXAMPLE
+,#+END_EXAMPLE
 #+end_example
 
 ** Source Code Blocks
@@ -239,7 +239,7 @@ def fibonacci(n):
     if n <= 1:
         return n
     return fibonacci(n-1) + fibonacci(n-2)
-#+end_src
+#+END_SRC
 #+end_example
 
 We'll dive deep into code blocks in Chapter 11 (spoiler: they're executable).
@@ -261,7 +261,7 @@ Sometimes you need notes that don't export:
 #+begin_example
 # This is a comment line (won't export)
 
-* A Regular Heading
+,* A Regular Heading
 
 This exports.
 
@@ -277,7 +277,7 @@ This also exports.
 You can also comment entire subtrees:
 
 #+begin_example
-* COMMENT This heading won't export
+,* COMMENT This heading won't export
   Neither will anything inside it.
   Great for drafts or deprecated sections.
 #+end_example
@@ -290,7 +290,7 @@ Org-Mode has first-class footnote support:
 The Org-Mode manual[fn:1] is comprehensive but dense. Some prefer community
 guides[fn:2] for learning.
 
-* Footnotes
+,* Footnotes
 
 [fn:1] https://orgmode.org/manual/
 
@@ -310,13 +310,13 @@ Press =C-c C-c= on a footnote reference to jump to its definition. Press it agai
 Sometimes you need a visual separator:
 
 #+begin_example
-* Section One
+,* Section One
 
 Content here.
 
 -----
 
-* Section Two
+,* Section Two
 
 More content.
 #+end_example
@@ -328,9 +328,9 @@ Five or more dashes on a line creates a horizontal rule.
 Documents grow. Eventually you'll want to move completed or outdated items without deleting them:
 
 #+begin_example
-* Active Projects
-** TODO Current work
-** DONE Old project
+,* Active Projects
+,** TODO Current work
+,** DONE Old project
    :PROPERTIES:
    :ARCHIVE: this/file/name.org::* Archived Projects
    :END:
